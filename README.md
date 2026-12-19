@@ -1,9 +1,6 @@
 # Modeling-of-Information-Processes-and-Big-Data-Processing-Systems
 ## BPMN
 
-## Рішення для процесу найму
-<img width="5298" height="1716" alt="Quick Start Human Tasks" src="https://github.com/user-attachments/assets/c5c1e5b7-5023-45c6-b945-33592662c0af" />
-
 Репозиторій містить виконані лабораторні роботи з моделювання інформаційних процесів, BPMN 2.0, OLTP/DWH проєктування та аналітики даних (**HOPI s.r.o.**).
 
 ## 📑 Зміст (Лабораторні роботи)
