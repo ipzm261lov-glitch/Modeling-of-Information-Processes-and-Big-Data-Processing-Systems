@@ -40,12 +40,15 @@
 ---
 
 ## 📊 Результати Лабораторної роботи №4 (`Лаб_04`)
-<details>
-<summary><b>Розгорнути схему та ключові результати ЛР №4</b></summary>
+<details open>
+<summary><b>Розгорнути еволюцію моделі (BPMN → Fabric DWH / Semantic Model)</b></summary>
 
-- **Модель:** OLTP → Star Schema (`6` вимірів + `fact_warehouse_operations`)
+- **Семантична модель:** `HOPI_Lab4_Model` у Microsoft Fabric (`6` вимірів + `fact_warehouse_operations`)
 - **Дані:** CSV-набори у папці [`lab4_csv/`](./Лаб_04/lab4_csv)
-- **Статус:** Завантажено, дублікати очищено (`T-SQL ROW_NUMBER`)
+- **Статус:** Завантажено, зв’язки побудовано, дублікати очищено (`T-SQL ROW_NUMBER`)
+
+### Реалізована Star Schema у Microsoft Fabric (`HOPI_Lab4_Model`)
+![HOPI Lab 4 Semantic Model Evolution](./Лаб_04/hopi_warehouse_evolution.png)
 
 </details>
 
