@@ -20,9 +20,6 @@
 ![HOPI Warehouse ETL Process](./lab_1/hopi_warehouse_etl_process.png)
 
 ---
-
-## 🗄 Архітектура даних (`lab_3`)
-
 ## 🗄 Архітектура даних та предметна область (`lab_3`)
 
 <details open>
