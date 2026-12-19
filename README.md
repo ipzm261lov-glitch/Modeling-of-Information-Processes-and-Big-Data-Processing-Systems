@@ -1,7 +1,8 @@
 # Modeling-of-Information-Processes-and-Big-Data-Processing-Systems
 ## BPMN
-## Система керування громадським транспортом
-<img width="7830" height="3600" alt="Quick Start Microservices" src="https://github.com/user-attachments/assets/57dd3889-de99-44a7-bbf3-2826b09cc71b" />
+
+## 
+<img width="7830" height="3600" alt="Quick Start Microservices" src="https://github.com/ipzm261lov-glitch/Modeling-of-Information-Processes-and-Big-Data-Processing-Systems/blob/main/lab_2/hopi_warehouse_etl_process.bpmn" />
 
 ## Рішення для процесу найму
 <img width="5298" height="1716" alt="Quick Start Human Tasks" src="https://github.com/user-attachments/assets/c5c1e5b7-5023-45c6-b945-33592662c0af" />
