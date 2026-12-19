@@ -1,0 +1,5 @@
+operation_type_key,operation_type,execution_mode
+1,PUTAWAY,AUTOMATED
+2,RETRIEVAL,AUTOMATED
+3,PUTAWAY,MANUAL
+4,RETRIEVAL,MANUAL

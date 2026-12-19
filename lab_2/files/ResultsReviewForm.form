@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "text": "## Результати пошуку\nНапрямок: **{{destination}}**, знайдено об'єктів: **{{resultsCount}}**. Перший у списку: {{topPlace}}",
+      "type": "text",
+      "id": "Field_ResultsReviewForm_0"
+    },
+    {
+      "label": "Знайдено потрібну інформацію?",
+      "type": "radio",
+      "key": "relevant",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Так",
+          "value": "yes"
+        },
+        {
+          "label": "Ні, змінити запит",
+          "value": "no"
+        }
+      ],
+      "id": "Field_ResultsReviewForm_1"
+    }
+  ],
+  "type": "default",
+  "id": "ResultsReviewForm",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "schemaVersion": 16
+}

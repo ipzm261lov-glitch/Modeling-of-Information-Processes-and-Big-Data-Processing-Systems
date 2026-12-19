@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_TourismInfo" targetNamespace="http://example.com/tourism-information" exporter="Camunda Modeler" exporterVersion="5.x" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:message id="Message_Feedback" name="feedback-submitted">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=touristId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:process id="TouristCustomerJourney" name="Шлях клієнта туристичної інформаційної системи" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Tourist" name="Турист / Користувач">
+        <bpmn:flowNodeRef>StartEvent_Visit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_OpenSystem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EnterRequest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReviewResults</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Relevant</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RefineSearch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ViewDetails</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_NeedPlan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CreateItinerary</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SaveOrShare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VisitDestination</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Feedback</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_FeedbackMsg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_FeedbackTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_NoFeedback</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="Туристична інформаційна система">
+        <bpmn:flowNodeRef>Task_ShowInterface</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProcessSearch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShowResults</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShowRecommendations</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LoadDetails</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GenerateRoute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_StorePreferences</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SaveFeedback</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_Visit" name="Потреба спланувати подорож"><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:manualTask id="Task_OpenSystem" name="Відкрити вебсайт / мобільний застосунок"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:manualTask>
+    <bpmn:task id="Task_ShowInterface" name="Показати головну сторінку та категорії"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:task>
+    <bpmn:userTask id="Task_EnterRequest" name="Ввести напрямок або обрати категорію"><bpmn:extensionElements><zeebe:userTask /><zeebe:formDefinition formId="SearchRequestForm" /></bpmn:extensionElements><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Task_ProcessSearch" name="Обробити запит і знайти актуальну інформацію"><bpmn:extensionElements><zeebe:taskDefinition type="search-attractions" retries="3" /></bpmn:extensionElements><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:incoming>Flow_9</bpmn:incoming><bpmn:outgoing>Flow_5</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:task id="Task_ShowResults" name="Показати результати, фільтри та карту"><bpmn:incoming>Flow_5</bpmn:incoming><bpmn:outgoing>Flow_6</bpmn:outgoing></bpmn:task>
+    <bpmn:userTask id="Task_ReviewResults" name="Переглянути результати пошуку"><bpmn:extensionElements><zeebe:userTask /><zeebe:formDefinition formId="ResultsReviewForm" /></bpmn:extensionElements><bpmn:incoming>Flow_6</bpmn:incoming><bpmn:outgoing>Flow_7</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Relevant" name="Знайдено потрібну інформацію?" default="Flow_8_No"><bpmn:incoming>Flow_7</bpmn:incoming><bpmn:outgoing>Flow_8_No</bpmn:outgoing><bpmn:outgoing>Flow_10_Yes</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_RefineSearch" name="Змінити фільтри або пошуковий запит"><bpmn:extensionElements><zeebe:userTask /><zeebe:formDefinition formId="SearchRequestForm" /></bpmn:extensionElements><bpmn:incoming>Flow_8_No</bpmn:incoming><bpmn:outgoing>Flow_9</bpmn:outgoing></bpmn:userTask>
+    <bpmn:task id="Task_ShowRecommendations" name="Надати рекомендації за інтересами та локацією"><bpmn:incoming>Flow_10_Yes</bpmn:incoming><bpmn:outgoing>Flow_11</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Task_LoadDetails" name="Завантажити детальну інформацію про об'єкт"><bpmn:incoming>Flow_11</bpmn:incoming><bpmn:outgoing>Flow_12</bpmn:outgoing></bpmn:task>
+    <bpmn:userTask id="Task_ViewDetails" name="Переглянути опис, фото, графік роботи, ціни та контакти"><bpmn:extensionElements><zeebe:userTask /><zeebe:formDefinition formId="PlaceDetailsForm" /></bpmn:extensionElements><bpmn:incoming>Flow_12</bpmn:incoming><bpmn:outgoing>Flow_13</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_NeedPlan" name="Потрібно сформувати маршрут?" default="Flow_19_No"><bpmn:incoming>Flow_13</bpmn:incoming><bpmn:outgoing>Flow_14_Yes</bpmn:outgoing><bpmn:outgoing>Flow_19_No</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_CreateItinerary" name="Обрати місця та бажаний час відвідування"><bpmn:extensionElements><zeebe:userTask /><zeebe:formDefinition formId="ItineraryForm" /></bpmn:extensionElements><bpmn:incoming>Flow_14_Yes</bpmn:incoming><bpmn:outgoing>Flow_15</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Task_GenerateRoute" name="Сформувати маршрут і розрахувати послідовність зупинок"><bpmn:extensionElements><zeebe:taskDefinition type="calculate-route" retries="3" /></bpmn:extensionElements><bpmn:incoming>Flow_15</bpmn:incoming><bpmn:outgoing>Flow_16</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:manualTask id="Task_SaveOrShare" name="Зберегти маршрут або поділитися ним"><bpmn:incoming>Flow_16</bpmn:incoming><bpmn:outgoing>Flow_17</bpmn:outgoing></bpmn:manualTask>
+    <bpmn:serviceTask id="Task_StorePreferences" name="Зберегти маршрут і налаштування користувача"><bpmn:extensionElements><zeebe:taskDefinition type="save-itinerary" retries="3" /></bpmn:extensionElements><bpmn:incoming>Flow_17</bpmn:incoming><bpmn:outgoing>Flow_18</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:manualTask id="Task_VisitDestination" name="Відвідати обрані локації та скористатися інформацією"><bpmn:incoming>Flow_18</bpmn:incoming><bpmn:incoming>Flow_19_No</bpmn:incoming><bpmn:outgoing>Flow_20</bpmn:outgoing></bpmn:manualTask>
+    <bpmn:eventBasedGateway id="Gateway_Feedback" name="Відгук чи тайм-аут?"><bpmn:incoming>Flow_20</bpmn:incoming><bpmn:outgoing>Flow_21_Msg</bpmn:outgoing><bpmn:outgoing>Flow_21_Timer</bpmn:outgoing></bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Event_FeedbackMsg" name="Отримано відгук користувача"><bpmn:messageEventDefinition id="MsgDef_1" messageRef="Message_Feedback" /><bpmn:incoming>Flow_21_Msg</bpmn:incoming><bpmn:outgoing>Flow_22</bpmn:outgoing></bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Event_FeedbackTimer" name="Відгук не надійшов (PT1M; у реальності P7D)"><bpmn:timerEventDefinition id="TimerDef_1"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT1M</bpmn:timeDuration></bpmn:timerEventDefinition><bpmn:incoming>Flow_21_Timer</bpmn:incoming><bpmn:outgoing>Flow_24</bpmn:outgoing></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_SaveFeedback" name="Зберегти відгук і оновити рейтинг об'єкта"><bpmn:extensionElements><zeebe:taskDefinition type="save-feedback" retries="3" /></bpmn:extensionElements><bpmn:incoming>Flow_22</bpmn:incoming><bpmn:outgoing>Flow_23</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Done" name="Подорож спланована / інформацію використано"><bpmn:incoming>Flow_23</bpmn:incoming></bpmn:endEvent>
+    <bpmn:endEvent id="EndEvent_NoFeedback" name="Завершено без відгуку"><bpmn:incoming>Flow_24</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_Visit" targetRef="Task_OpenSystem" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_OpenSystem" targetRef="Task_ShowInterface" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_ShowInterface" targetRef="Task_EnterRequest" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_EnterRequest" targetRef="Task_ProcessSearch" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_ProcessSearch" targetRef="Task_ShowResults" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_ShowResults" targetRef="Task_ReviewResults" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_ReviewResults" targetRef="Gateway_Relevant" />
+    <bpmn:sequenceFlow id="Flow_8_No" name="Ні" sourceRef="Gateway_Relevant" targetRef="Task_RefineSearch" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_RefineSearch" targetRef="Task_ProcessSearch" />
+    <bpmn:sequenceFlow id="Flow_10_Yes" name="Так" sourceRef="Gateway_Relevant" targetRef="Task_ShowRecommendations"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=relevant = &quot;yes&quot;</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_ShowRecommendations" targetRef="Task_LoadDetails" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Task_LoadDetails" targetRef="Task_ViewDetails" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Task_ViewDetails" targetRef="Gateway_NeedPlan" />
+    <bpmn:sequenceFlow id="Flow_14_Yes" name="Так" sourceRef="Gateway_NeedPlan" targetRef="Task_CreateItinerary"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=needPlan = &quot;yes&quot;</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Task_CreateItinerary" targetRef="Task_GenerateRoute" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Task_GenerateRoute" targetRef="Task_SaveOrShare" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Task_SaveOrShare" targetRef="Task_StorePreferences" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Task_StorePreferences" targetRef="Task_VisitDestination" />
+    <bpmn:sequenceFlow id="Flow_19_No" name="Ні" sourceRef="Gateway_NeedPlan" targetRef="Task_VisitDestination" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Task_VisitDestination" targetRef="Gateway_Feedback" />
+    <bpmn:sequenceFlow id="Flow_21_Msg" sourceRef="Gateway_Feedback" targetRef="Event_FeedbackMsg" />
+    <bpmn:sequenceFlow id="Flow_21_Timer" sourceRef="Gateway_Feedback" targetRef="Event_FeedbackTimer" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Event_FeedbackMsg" targetRef="Task_SaveFeedback" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Task_SaveFeedback" targetRef="EndEvent_Done" />
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Event_FeedbackTimer" targetRef="EndEvent_NoFeedback" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Tourism">
+    <bpmndi:BPMNPlane id="BPMNPlane_Tourism" bpmnElement="TouristCustomerJourney">
+      <bpmndi:BPMNShape id="Lane_Tourist_di" bpmnElement="Lane_Tourist" isHorizontal="true"><dc:Bounds x="100" y="80" width="3500" height="330" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true"><dc:Bounds x="100" y="410" width="3500" height="190" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Visit_di" bpmnElement="StartEvent_Visit"><dc:Bounds x="160" y="172" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_OpenSystem_di" bpmnElement="Task_OpenSystem"><dc:Bounds x="240" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ShowInterface_di" bpmnElement="Task_ShowInterface"><dc:Bounds x="430" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EnterRequest_di" bpmnElement="Task_EnterRequest"><dc:Bounds x="620" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProcessSearch_di" bpmnElement="Task_ProcessSearch"><dc:Bounds x="810" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ShowResults_di" bpmnElement="Task_ShowResults"><dc:Bounds x="1000" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReviewResults_di" bpmnElement="Task_ReviewResults"><dc:Bounds x="1190" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Relevant_di" bpmnElement="Gateway_Relevant" isMarkerVisible="true"><dc:Bounds x="1380" y="165" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RefineSearch_di" bpmnElement="Task_RefineSearch"><dc:Bounds x="1335" y="290" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ShowRecommendations_di" bpmnElement="Task_ShowRecommendations"><dc:Bounds x="1480" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LoadDetails_di" bpmnElement="Task_LoadDetails"><dc:Bounds x="1670" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ViewDetails_di" bpmnElement="Task_ViewDetails"><dc:Bounds x="1860" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_NeedPlan_di" bpmnElement="Gateway_NeedPlan" isMarkerVisible="true"><dc:Bounds x="2050" y="165" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CreateItinerary_di" bpmnElement="Task_CreateItinerary"><dc:Bounds x="2150" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_GenerateRoute_di" bpmnElement="Task_GenerateRoute"><dc:Bounds x="2340" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SaveOrShare_di" bpmnElement="Task_SaveOrShare"><dc:Bounds x="2530" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_StorePreferences_di" bpmnElement="Task_StorePreferences"><dc:Bounds x="2720" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VisitDestination_di" bpmnElement="Task_VisitDestination"><dc:Bounds x="2910" y="150" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Feedback_di" bpmnElement="Gateway_Feedback"><dc:Bounds x="3100" y="165" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_FeedbackMsg_di" bpmnElement="Event_FeedbackMsg"><dc:Bounds x="3200" y="172" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_FeedbackTimer_di" bpmnElement="Event_FeedbackTimer"><dc:Bounds x="3200" y="312" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SaveFeedback_di" bpmnElement="Task_SaveFeedback"><dc:Bounds x="3300" y="465" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Done_di" bpmnElement="EndEvent_Done"><dc:Bounds x="3500" y="172" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_NoFeedback_di" bpmnElement="EndEvent_NoFeedback"><dc:Bounds x="3300" y="312" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="196" y="190" /><di:waypoint x="240" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="380" y="190" /><di:waypoint x="405" y="190" /><di:waypoint x="405" y="505" /><di:waypoint x="430" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="570" y="505" /><di:waypoint x="595" y="505" /><di:waypoint x="595" y="190" /><di:waypoint x="620" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="760" y="190" /><di:waypoint x="785" y="190" /><di:waypoint x="785" y="505" /><di:waypoint x="810" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="950" y="505" /><di:waypoint x="1000" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1140" y="505" /><di:waypoint x="1165" y="505" /><di:waypoint x="1165" y="190" /><di:waypoint x="1190" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1330" y="190" /><di:waypoint x="1380" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_No_di" bpmnElement="Flow_8_No"><di:waypoint x="1405" y="215" /><di:waypoint x="1405" y="290" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1335" y="330" /><di:waypoint x="880" y="330" /><di:waypoint x="880" y="465" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_Yes_di" bpmnElement="Flow_10_Yes"><di:waypoint x="1430" y="190" /><di:waypoint x="1455" y="190" /><di:waypoint x="1455" y="505" /><di:waypoint x="1480" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1620" y="505" /><di:waypoint x="1670" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1810" y="505" /><di:waypoint x="1835" y="505" /><di:waypoint x="1835" y="190" /><di:waypoint x="1860" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="2000" y="190" /><di:waypoint x="2050" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_Yes_di" bpmnElement="Flow_14_Yes"><di:waypoint x="2100" y="190" /><di:waypoint x="2150" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="2290" y="190" /><di:waypoint x="2315" y="190" /><di:waypoint x="2315" y="505" /><di:waypoint x="2340" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16"><di:waypoint x="2480" y="505" /><di:waypoint x="2505" y="505" /><di:waypoint x="2505" y="190" /><di:waypoint x="2530" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17"><di:waypoint x="2670" y="190" /><di:waypoint x="2695" y="190" /><di:waypoint x="2695" y="505" /><di:waypoint x="2720" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18"><di:waypoint x="2860" y="505" /><di:waypoint x="2885" y="505" /><di:waypoint x="2885" y="190" /><di:waypoint x="2910" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_No_di" bpmnElement="Flow_19_No"><di:waypoint x="2075" y="215" /><di:waypoint x="2075" y="370" /><di:waypoint x="2980" y="370" /><di:waypoint x="2980" y="230" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20"><di:waypoint x="3050" y="190" /><di:waypoint x="3100" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_Msg_di" bpmnElement="Flow_21_Msg"><di:waypoint x="3150" y="190" /><di:waypoint x="3200" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_Timer_di" bpmnElement="Flow_21_Timer"><di:waypoint x="3125" y="215" /><di:waypoint x="3125" y="330" /><di:waypoint x="3200" y="330" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22"><di:waypoint x="3236" y="190" /><di:waypoint x="3268" y="190" /><di:waypoint x="3268" y="505" /><di:waypoint x="3300" y="505" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23"><di:waypoint x="3440" y="505" /><di:waypoint x="3518" y="505" /><di:waypoint x="3518" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24"><di:waypoint x="3340" y="352" /><di:waypoint x="3300" y="352" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

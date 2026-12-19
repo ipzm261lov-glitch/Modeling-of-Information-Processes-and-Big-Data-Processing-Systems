@@ -1,0 +1,32 @@
+{
+  "components": [
+    {
+      "text": "## Планування маршруту",
+      "type": "text",
+      "id": "Field_ItineraryForm_0"
+    },
+    {
+      "label": "Обрані місця (через кому)",
+      "type": "textarea",
+      "key": "selectedPlaces",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_ItineraryForm_1"
+    },
+    {
+      "label": "Бажаний час початку (наприклад, 10:00)",
+      "type": "textfield",
+      "key": "visitTime",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_ItineraryForm_2"
+    }
+  ],
+  "type": "default",
+  "id": "ItineraryForm",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "schemaVersion": 16
+}

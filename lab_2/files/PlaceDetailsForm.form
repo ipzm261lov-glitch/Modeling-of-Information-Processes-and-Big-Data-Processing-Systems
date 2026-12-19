@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "text": "## Деталі об'єкта\n{{topPlace}}: опис, графік роботи, ціни та контакти (демонстраційні дані).",
+      "type": "text",
+      "id": "Field_PlaceDetailsForm_0"
+    },
+    {
+      "label": "Потрібно сформувати маршрут?",
+      "type": "radio",
+      "key": "needPlan",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Так",
+          "value": "yes"
+        },
+        {
+          "label": "Ні",
+          "value": "no"
+        }
+      ],
+      "id": "Field_PlaceDetailsForm_1"
+    }
+  ],
+  "type": "default",
+  "id": "PlaceDetailsForm",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "schemaVersion": 16
+}

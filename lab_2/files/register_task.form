@@ -1,0 +1,83 @@
+{
+  "components": [
+    {
+      "label": "Тип операції",
+      "values": [
+        {
+          "label": "PUTAWAY",
+          "value": "PUTAWAY"
+        },
+        {
+          "label": "RETRIEVAL",
+          "value": "RETRIEVAL"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0v7x5zp",
+        "columns": null
+      },
+      "id": "Field_0hr6h90",
+      "key": "operation_type"
+    },
+    {
+      "label": "Тип техніки",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1rrx8na",
+        "columns": null
+      },
+      "id": "Field_0pp6xth",
+      "key": "equipment_type"
+    },
+    {
+      "label": "Штрих-код палети",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0jwvplz",
+        "columns": null
+      },
+      "id": "Field_0j0gbo7",
+      "key": "pallet_barcode"
+    },
+    {
+      "label": "Номер проходу",
+      "type": "number",
+      "layout": {
+        "row": "Row_1seflup",
+        "columns": null
+      },
+      "id": "Field_11khm8p",
+      "key": "aisle_number"
+    },
+    {
+      "label": "ID оператора",
+      "type": "number",
+      "layout": {
+        "row": "Row_00wirnd",
+        "columns": null
+      },
+      "id": "Field_1gpv944",
+      "key": "operator_id"
+    },
+    {
+      "label": "Тривалість (хв)",
+      "type": "number",
+      "layout": {
+        "row": "Row_0v7fxjd",
+        "columns": null
+      },
+      "id": "Field_0f8c1mb",
+      "key": "duration_minutes"
+    }
+  ],
+  "type": "default",
+  "id": "Form_RegisterTask",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}

@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+                  id="Definitions_HOPI_DWH"
+                  targetNamespace="http://bpmn.io/schema/bpmn"
+                  exporter="Camunda Modeler"
+                  exporterVersion="5.28.0"
+                  modeler:executionPlatform="Camunda Cloud"
+                  modeler:executionPlatformVersion="8.6.0">
+
+  <bpmn:collaboration id="Collaboration_HOPI">
+    <bpmn:participant id="Participant_HOPI" name="HOPI s.r.o. — Складські операції (OLTP) та аналітичне сховище (DWH)" processRef="Process_HOPI_Warehouse_ETL" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_HOPI_Warehouse_ETL" name="HOPI Warehouse Operations &amp; Fabric DWH ETL" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_HOPI">
+      <bpmn:lane id="Lane_OLTP" name="1. Складські операції (OLTP)">
+        <bpmn:flowNodeRef>StartEvent_TaskCreated</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegisterTask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_OpType</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Putaway</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Retrieval</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_OpMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RecordOperation</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ETL" name="2. ETL/ELT (Microsoft Fabric)">
+        <bpmn:flowNodeRef>Task_UploadCSV</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DataflowGen2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckCount</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Duplicates</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DeduplicateSQL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_DedupMerge</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_DWH" name="3. Аналітика (HOPI_DWH_Lab4)">
+        <bpmn:flowNodeRef>Task_LoadStarSchema</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RunQueries</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GenerateReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Completed</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- OLTP Lane Nodes -->
+    <bpmn:startEvent id="StartEvent_TaskCreated" name="Потреба у переміщенні палети">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:userTask id="Task_RegisterTask" name="Зареєструвати завдання (warehouse_task)">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="Gateway_OpType" name="Тип операції?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Putaway</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Retrieval</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="Task_Putaway" name="PUTAWAY: Розміщення палети (SYSTEMAK / RETRAK)">
+      <bpmn:incoming>Flow_Putaway</bpmn:incoming>
+      <bpmn:outgoing>Flow_PutawayDone</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="Task_Retrieval" name="RETRIEVAL: Вилучення палети (SYSTEMAK / RETRAK)">
+      <bpmn:incoming>Flow_Retrieval</bpmn:incoming>
+      <bpmn:outgoing>Flow_RetrievalDone</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="Gateway_OpMerge">
+      <bpmn:incoming>Flow_PutawayDone</bpmn:incoming>
+      <bpmn:incoming>Flow_RetrievalDone</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_RecordOperation" name="Зафіксувати операцію (warehouse_operation)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="record-oltp-operation" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToETL</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ETL Lane Nodes -->
+    <bpmn:serviceTask id="Task_UploadCSV" name="Завантажити 7 CSV у HOPI_Lakehouse (OneLake)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="upload-csv-onelake" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToETL</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_DataflowGen2" name="Dataflow Gen2: Load_HOPI_Data (вирівнювання типів)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="run-dataflow-gen2" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_CheckCount" name="Контрольна перевірка COUNT(*)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="check-row-counts" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gateway_Duplicates" name="Є дублікати (Append)?">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_HasDuplicates</bpmn:outgoing>
+      <bpmn:outgoing>Flow_NoDuplicates</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:scriptTask id="Task_DeduplicateSQL" name="Очистити дублікати (T-SQL ROW_NUMBER)">
+      <bpmn:incoming>Flow_HasDuplicates</bpmn:incoming>
+      <bpmn:outgoing>Flow_DedupDone</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:exclusiveGateway id="Gateway_DedupMerge">
+      <bpmn:incoming>Flow_DedupDone</bpmn:incoming>
+      <bpmn:incoming>Flow_NoDuplicates</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToDWH</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <!-- DWH Lane Nodes -->
+    <bpmn:serviceTask id="Task_LoadStarSchema" name="Оновити Star Schema (6 вимірів + fact)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="load-star-schema" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToDWH</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_RunQueries" name="Виконати аналітичні SQL-запити (БВ-1..БВ-5)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="run-olap-queries" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:userTask id="Task_GenerateReport" name="Сформувати звіт ефективності складу">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_End</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:endEvent id="EndEvent_Completed" name="Цикл аналітики завершено">
+      <bpmn:incoming>Flow_End</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_TaskCreated" targetRef="Task_RegisterTask" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_RegisterTask" targetRef="Gateway_OpType" />
+    <bpmn:sequenceFlow id="Flow_Putaway" name="PUTAWAY" sourceRef="Gateway_OpType" targetRef="Task_Putaway">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">= operation_type = "PUTAWAY"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Retrieval" name="RETRIEVAL" sourceRef="Gateway_OpType" targetRef="Task_Retrieval">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">= operation_type = "RETRIEVAL"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_PutawayDone" sourceRef="Task_Putaway" targetRef="Gateway_OpMerge" />
+    <bpmn:sequenceFlow id="Flow_RetrievalDone" sourceRef="Task_Retrieval" targetRef="Gateway_OpMerge" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_OpMerge" targetRef="Task_RecordOperation" />
+    <bpmn:sequenceFlow id="Flow_ToETL" sourceRef="Task_RecordOperation" targetRef="Task_UploadCSV" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_UploadCSV" targetRef="Task_DataflowGen2" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_DataflowGen2" targetRef="Task_CheckCount" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_CheckCount" targetRef="Gateway_Duplicates" />
+    <bpmn:sequenceFlow id="Flow_HasDuplicates" name="Так" sourceRef="Gateway_Duplicates" targetRef="Task_DeduplicateSQL">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">= hasDuplicates = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_NoDuplicates" name="Ні" sourceRef="Gateway_Duplicates" targetRef="Gateway_DedupMerge">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">= hasDuplicates = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_DedupDone" sourceRef="Task_DeduplicateSQL" targetRef="Gateway_DedupMerge" />
+    <bpmn:sequenceFlow id="Flow_ToDWH" sourceRef="Gateway_DedupMerge" targetRef="Task_LoadStarSchema" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_LoadStarSchema" targetRef="Task_RunQueries" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_RunQueries" targetRef="Task_GenerateReport" />
+    <bpmn:sequenceFlow id="Flow_End" sourceRef="Task_GenerateReport" targetRef="EndEvent_Completed" />
+  </bpmn:process>
+
+  <!-- Visual Diagram Layout -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_HOPI">
+    <bpmndi:BPMNPlane id="BPMNPlane_HOPI" bpmnElement="Collaboration_HOPI">
+      <bpmndi:BPMNShape id="Participant_HOPI_di" bpmnElement="Participant_HOPI" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1220" height="720" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_OLTP_di" bpmnElement="Lane_OLTP" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1190" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_ETL_di" bpmnElement="Lane_ETL" isHorizontal="true">
+        <dc:Bounds x="190" y="320" width="1190" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_DWH_di" bpmnElement="Lane_DWH" isHorizontal="true">
+        <dc:Bounds x="190" y="560" width="1190" height="240" />
+      </bpmndi:BPMNShape>
+
+      <!-- OLTP Shapes -->
+      <bpmndi:BPMNShape id="StartEvent_TaskCreated_di" bpmnElement="StartEvent_TaskCreated">
+        <dc:Bounds x="252" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="234" y="225" width="73" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RegisterTask_di" bpmnElement="Task_RegisterTask">
+        <dc:Bounds x="340" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_OpType_di" bpmnElement="Gateway_OpType" isMarkerVisible="true">
+        <dc:Bounds x="515" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="505" y="232" width="71" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Putaway_di" bpmnElement="Task_Putaway">
+        <dc:Bounds x="630" y="100" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Retrieval_di" bpmnElement="Task_Retrieval">
+        <dc:Bounds x="630" y="220" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_OpMerge_di" bpmnElement="Gateway_OpMerge" isMarkerVisible="true">
+        <dc:Bounds x="835" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RecordOperation_di" bpmnElement="Task_RecordOperation">
+        <dc:Bounds x="950" y="160" width="140" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- ETL Shapes -->
+      <bpmndi:BPMNShape id="Task_UploadCSV_di" bpmnElement="Task_UploadCSV">
+        <dc:Bounds x="250" y="400" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DataflowGen2_di" bpmnElement="Task_DataflowGen2">
+        <dc:Bounds x="450" y="400" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CheckCount_di" bpmnElement="Task_CheckCount">
+        <dc:Bounds x="660" y="400" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Duplicates_di" bpmnElement="Gateway_Duplicates" isMarkerVisible="true">
+        <dc:Bounds x="855" y="415" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="472" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DeduplicateSQL_di" bpmnElement="Task_DeduplicateSQL">
+        <dc:Bounds x="970" y="340" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DedupMerge_di" bpmnElement="Gateway_DedupMerge" isMarkerVisible="true">
+        <dc:Bounds x="1175" y="415" width="50" height="50" />
+      </bpmndi:BPMNShape>
+
+      <!-- DWH Shapes -->
+      <bpmndi:BPMNShape id="Task_LoadStarSchema_di" bpmnElement="Task_LoadStarSchema">
+        <dc:Bounds x="340" y="640" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RunQueries_di" bpmnElement="Task_RunQueries">
+        <dc:Bounds x="560" y="640" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_GenerateReport_di" bpmnElement="Task_GenerateReport">
+        <dc:Bounds x="790" y="640" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Completed_di" bpmnElement="EndEvent_Completed">
+        <dc:Bounds x="1022" y="662" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1000" y="705" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- Edges -->
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="288" y="200" />
+        <di:waypoint x="340" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="460" y="200" />
+        <di:waypoint x="515" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Putaway_di" bpmnElement="Flow_Putaway">
+        <di:waypoint x="540" y="175" />
+        <di:waypoint x="540" y="140" />
+        <di:waypoint x="630" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Retrieval_di" bpmnElement="Flow_Retrieval">
+        <di:waypoint x="540" y="225" />
+        <di:waypoint x="540" y="260" />
+        <di:waypoint x="630" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_PutawayDone_di" bpmnElement="Flow_PutawayDone">
+        <di:waypoint x="770" y="140" />
+        <di:waypoint x="860" y="140" />
+        <di:waypoint x="860" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RetrievalDone_di" bpmnElement="Flow_RetrievalDone">
+        <di:waypoint x="770" y="260" />
+        <di:waypoint x="860" y="260" />
+        <di:waypoint x="860" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="885" y="200" />
+        <di:waypoint x="950" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToETL_di" bpmnElement="Flow_ToETL">
+        <di:waypoint x="1020" y="240" />
+        <di:waypoint x="1020" y="310" />
+        <di:waypoint x="320" y="310" />
+        <di:waypoint x="320" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="390" y="440" />
+        <di:waypoint x="450" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="600" y="440" />
+        <di:waypoint x="660" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="790" y="440" />
+        <di:waypoint x="855" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_HasDuplicates_di" bpmnElement="Flow_HasDuplicates">
+        <di:waypoint x="880" y="415" />
+        <di:waypoint x="880" y="380" />
+        <di:waypoint x="970" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_NoDuplicates_di" bpmnElement="Flow_NoDuplicates">
+        <di:waypoint x="905" y="440" />
+        <di:waypoint x="1175" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DedupDone_di" bpmnElement="Flow_DedupDone">
+        <di:waypoint x="1110" y="380" />
+        <di:waypoint x="1200" y="380" />
+        <di:waypoint x="1200" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToDWH_di" bpmnElement="Flow_ToDWH">
+        <di:waypoint x="1200" y="465" />
+        <di:waypoint x="1200" y="550" />
+        <di:waypoint x="415" y="550" />
+        <di:waypoint x="415" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="490" y="680" />
+        <di:waypoint x="560" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="720" y="680" />
+        <di:waypoint x="790" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_End_di" bpmnElement="Flow_End">
+        <di:waypoint x="940" y="680" />
+        <di:waypoint x="1022" y="680" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

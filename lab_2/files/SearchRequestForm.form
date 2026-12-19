@@ -1,0 +1,46 @@
+{
+  "components": [
+    {
+      "text": "## Пошук туристичної інформації",
+      "type": "text",
+      "id": "Field_SearchRequestForm_0"
+    },
+    {
+      "label": "Напрямок",
+      "type": "textfield",
+      "key": "destination",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_SearchRequestForm_1"
+    },
+    {
+      "label": "Категорія",
+      "type": "select",
+      "key": "category",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Музеї",
+          "value": "museum"
+        },
+        {
+          "label": "Ресторани",
+          "value": "restaurant"
+        },
+        {
+          "label": "Природа",
+          "value": "nature"
+        }
+      ],
+      "id": "Field_SearchRequestForm_2"
+    }
+  ],
+  "type": "default",
+  "id": "SearchRequestForm",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "schemaVersion": 16
+}
