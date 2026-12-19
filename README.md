@@ -35,10 +35,9 @@
 </details>
 
 ---
-
 ## 📊 Результати Лабораторної роботи №4 (`Лаб_04`)
 <details open>
-<summary><b>Розгорнути еволюцію моделі (BPMN → Fabric DWH / Semantic Model)</b></summary>
+<summary><b>Розгорнути еволюцію моделі та фінальний звіт (BPMN → Fabric DWH / Semantic Model → Report)</b></summary>
 
 - **Семантична модель:** `HOPI_Lab4_Model` у Microsoft Fabric (`6` вимірів + `fact_warehouse_operations`)
 - **Дані:** CSV-набори у папці [`lab4_csv/`](./Лаб_04/lab4_csv)
@@ -46,6 +45,9 @@
 
 ### Реалізована Star Schema у Microsoft Fabric (`HOPI_Lab4_Model`)
 ![HOPI Lab 4 Semantic Model Evolution](./Лаб_04/hopi_warehouse_evolution.png)
+
+### Аналітичний звіт / Дашборд (`report.png`)
+![HOPI Lab 4 Report](./Лаб_04/report.png)
 
 </details>
 
