@@ -23,8 +23,27 @@
 
 ## 🗄 Архітектура даних (`lab_3`)
 
-<details>
-<summary><b>Розгорнути OLTP ERD та Star Schema</b></summary>
+## 🗄 Архітектура даних та предметна область (`lab_3`)
+
+<details open>
+<summary><b>Розгорнути фото техніки (SYSTEMAK / RETRAK), OLTP ERD та Star Schema</b></summary>
+
+### Складська техніка `HOPI s.r.o.`
+
+| `SYSTEMAK` (VNA / AUTOMATED) | `RETRAK` (Річтрак / MANUAL) |
+| :---: | :---: |
+| <img src="./lab_3/systemak.jpg" alt="SYSTEMAK" width="100%"> | <img src="./lab_3/retrak.jpg" alt="RETRAK" width="100%"> |
+| Середній час операції: **8.71 хв** | Середній час операції: **14.36 хв** |
+
+*Саме операції цієї техніки (`PUTAWAY` та `RETRIEVAL` у проходах `12–17`) моделюються у процесі BPMN та фіксуються в таблицях `warehouse_task` / `fact_warehouse_operations`.*
+
+### OLTP ERD
+![OLTP ERD](./lab_3/OLTP%20ERD.png)
+
+### Star Schema
+![Star Schema](./lab_3/Star%20Schema.png)
+
+</details>
 
 ### OLTP ERD
 ![OLTP ERD](./lab_3/OLTP%20ERD.png)
