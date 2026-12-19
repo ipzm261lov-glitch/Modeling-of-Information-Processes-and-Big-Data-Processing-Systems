@@ -9,9 +9,6 @@
 ## Туристична інформаційна система
 <img width="7830" height="3600" alt="Quick Start Microservices" src="https://github.com/user-attachments/assets/0bd21396-572d-4c72-8e6d-3e23bd24e73c" />
 
-## Project managment. Marketing_Strategy_NoteMind
-<img width="19230" height="3105" alt="New BPMN diagram (2)" src="https://github.com/user-attachments/assets/8478d48b-b320-4c39-a2fc-d7f93e51ec33" />
-
 ## OLTP ERD
 <img width="1355" height="738" alt="OLTP ERD" src="https://github.com/user-attachments/assets/c78d635e-e3a7-4bfc-8cc0-38daa1978920" />
 
