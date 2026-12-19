@@ -29,7 +29,7 @@
 
 | `SYSTEMAK` (VNA / AUTOMATED) | `RETRAK` (Річтрак / MANUAL) |
 | :---: | :---: |
-| <img src="./lab_3/systemak.jpg" alt="SYSTEMAK" width="100%"> | <img src="./lab_3/retrak.jpg" alt="RETRAK" width="100%"> |
+| <img src="./lab_3/systemak.png" alt="SYSTEMAK" width="100%"> | <img src="./lab_3/retrak.png" alt="RETRAK" width="100%"> |
 | Середній час операції: **8.71 хв** | Середній час операції: **14.36 хв** |
 
 *Саме операції цієї техніки (`PUTAWAY` та `RETRIEVAL` у проходах `12–17`) моделюються у процесі BPMN та фіксуються в таблицях `warehouse_task` / `fact_warehouse_operations`.*
