@@ -42,14 +42,6 @@
 
 </details>
 
-### OLTP ERD
-![OLTP ERD](./lab_3/OLTP%20ERD.png)
-
-### Star Schema
-![Star Schema](./lab_3/Star%20Schema.png)
-
-</details>
-
 ---
 ## 📊 Результати Лабораторної роботи №4 (`Лаб_04`)
 <details open>
