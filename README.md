@@ -15,17 +15,38 @@
 
 # Modeling of Information Processes and Big Data Processing Systems
 
-Репозиторій містить виконані лабораторні роботи з моделювання інформаційних процесів, BPMN 2.0, OLTP/DWH проєктування та аналітики даних (HOPI s.r.o.).
+Репозиторій містить виконані лабораторні роботи з моделювання інформаційних процесів, BPMN 2.0, OLTP/DWH проєктування та аналітики даних (**HOPI s.r.o.**).
 
 ## 📑 Зміст (Лабораторні роботи)
 
-| № | Тема / Процес | Папка | Звіт (MD) | PDF |
+| № | Тема / Процес | Папка | Матеріали / Схеми | Звіт (PDF) |
 |---|---|---|---|---|
-| 1 | Рішення для процесу найму (BPMN) | [`lab_1`](./lab_1) | — | — |
-| 2 | HOPI Warehouse Operations & Fabric DWH ETL (Camunda 8) | [`lab_2`](./lab_2) | [Відкрити](./lab_2) | [PDF](./lab_2) |
-| 3 | Проєктування та реалізація | [`lab_3`](./lab_3) | [Відкрити](./lab_3) | — |
-| 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [Звіт ЛР №4](./Лаб_04/README.md) | [PDF](./Лаб_04/) |
-| 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | [Звіт ЛР №5](./Лаб_05/README.md) | [PDF](./Лаб_05/) |
+| 1 | Моделювання BPMN 2.0 у Camunda Modeler | [`lab_1`](./lab_1) | [Сертифікат Camunda](./lab_1/certificate-iw28298yuhdj-1791497559.pdf) • [BPMN (PNG)](./lab_1/hopi_warehouse_etl_process.png) | [PDF](./lab_1/Звіт%20Лабораторна%201%20—%20Моделювання%20BPMN%202.0%20у%20Camunda%20Modeler.pdf) |
+| 2 | HOPI Warehouse Operations & Fabric DWH ETL (Camunda 8) | [`lab_2`](./lab_2) | [`files/`](./lab_2/files) • [BPMN](./lab_2/hopi_warehouse_etl_process.bpmn) | [Відкрити папку](./lab_2) |
+| 3 | Багатовимірне моделювання (OLTP ERD & Star Schema) | [`lab_3`](./lab_3) | [`sql/`](./lab_3/sql) • [OLTP ERD](./lab_3/OLTP%20ERD.png) • [Star Schema](./lab_3/Star%20Schema.png) | [Відкрити папку](./lab_3) |
+| 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [Відкрити папку](./Лаб_04) |
+| 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | — | [Відкрити папку](./Лаб_05) |
+
+---
+
+## 🔄 BPMN-схема процесу (`HOPI_warehouse_etl_process`)
+
+![HOPI Warehouse ETL Process](./lab_1/hopi_warehouse_etl_process.png)
+
+---
+
+## 🗄 Архітектура даних (`lab_3`)
+
+<details>
+<summary><b>Розгорнути OLTP ERD та Star Schema</b></summary>
+
+### OLTP ERD
+![OLTP ERD](./lab_3/OLTP%20ERD.png)
+
+### Star Schema
+![Star Schema](./lab_3/Star%20Schema.png)
+
+</details>
 
 ---
 
@@ -34,10 +55,8 @@
 <summary><b>Розгорнути схему та ключові результати ЛР №4</b></summary>
 
 - **Модель:** OLTP → Star Schema (`6` вимірів + `fact_warehouse_operations`)
+- **Дані:** CSV-набори у папці [`lab4_csv/`](./Лаб_04/lab4_csv)
 - **Статус:** Завантажено, дублікати очищено (`T-SQL ROW_NUMBER`)
-
-<!-- Встав сюди посилання на картинку результату з папки Лаб_04 -->
-<!-- ![Результат ЛР 4](./Лаб_04/result.png) -->
 
 </details>
 
@@ -48,8 +67,5 @@
 - **Аналітичні запити (БВ-1..БВ-5):**
   - `PUTAWAY`: 18 оп. (10.81 хв) | `RETRIEVAL`: 18 оп. (12.44 хв)
   - `SYSTEMAK (AUTOMATED)`: 8.71 хв | `RETRAK (MANUAL)`: 14.36 хв
-
-<!-- Встав сюди посилання на картинку/графік з папки Лаб_05 -->
-<!-- ![Результат ЛР 5](./Лаб_05/dashboard.png) -->
 
 </details>
