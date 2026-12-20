@@ -60,15 +60,20 @@
 </details>
 
 ## 📈 Результати Лабораторної роботи №5 (`Лаб_05`)
-<details>
+<details open>
 <summary><b>Розгорнути аналітику та результати ЛР №5</b></summary>
 
 - **Аналітичні запити (БВ-1..БВ-5):**
   - `PUTAWAY`: 18 оп. (10.81 хв) | `RETRIEVAL`: 18 оп. (12.44 хв)
   - `SYSTEMAK (AUTOMATED)`: 8.71 хв | `RETRAK (MANUAL)`: 14.36 хв
 
-</details>
+| | |
+| :---: | :---: |
+| <img src="./Лаб_05/pl_warehouse_etl.png" alt="pl_warehouse_etl" width="100%"><br><b>`pl_warehouse_etl.png`</b> | <img src="./Лаб_05/vs_code.png" alt="vs_code" width="100%"><br><b>`vs_code.png`</b> |
+| <img src="./Лаб_05/sql_8-1.png" alt="sql_8-1" width="100%"><br><b>`sql_8-1.png`</b> | <img src="./Лаб_05/sql_8-2.png" alt="sql_8-2" width="100%"><br><b>`sql_8-2.png`</b> |
+| <img src="./Лаб_05/duration_minutes.png" alt="duration_minutes" width="100%"><br><b>`duration_minutes.png`</b> | <img src="./Лаб_05/rejected_rows.png" alt="rejected_rows" width="100%"><br><b>`rejected_rows.png`</b> |
 
+</details>
 ---
 ---
 ## 🎓 Курси (Сертифікати Microsoft)
