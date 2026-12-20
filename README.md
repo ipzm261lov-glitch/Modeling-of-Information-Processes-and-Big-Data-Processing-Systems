@@ -13,6 +13,7 @@
 | 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | [ETL Pipeline](./Лаб_05/pl_warehouse_etl.png) • [SQL](./Лаб_05/sql_8-1.png) • [VS Code](./Лаб_05/vs_code.png) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | 6 | Комплексне оцінювання точності, достовірності та якості аналітичних моделей (ML) | [`Лаб_06`](./Лаб_06) | [Діагностика Ridge (PNG)](./Лаб_06/ridge_regression.png) | [Відкрити папку](./Лаб_06) |
+| 7 | Інтеграція аналітичної звітності Power BI (Microsoft Fabric) | [`Лаб_07`](./Лаб_07) | [Модель](./Лаб_07/model.png) • [Overview](./Лаб_07/overview.png) • [Operators](./Лаб_07/operators.png) • [Details](./Лаб_07/details.png) | [PDF](./Лаб_07/Звіт%20з%20лабораторної%20роботи%207.pdf) |
 | — | Сертифікати проходження курсів Microsoft | [`Certificates`](./Certificates) | [15 сертифікатів (Microsoft Fabric, Power BI, Azure)](./Certificates) | — |
 ---
 ---
@@ -136,6 +137,32 @@
 </details>
 
 ---
+## 📉 Результати Лабораторної роботи №7 (`Лаб_07`)
+<details open>
+<summary><b>Розгорнути інтеграцію Power BI, семантичну модель та 3-сторінковий звіт</b></summary>
+
+- **Середовище:** Microsoft Fabric (`lh_lab7_pbi` Lakehouse → семантична модель `Lab7_HOPI_Model` → інтерактивний звіт `Report_Power-BI`).
+- **Звіт (PDF):** [Звіт з лабораторної роботи 7.pdf](./Лаб_07/Звіт%20з%20лабораторної%20роботи%207.pdf)
+- **Основні KPI (без фільтрів):** `Total Operations` = **36**, `Total Pallets` = **36**, `Total Duration (min)` = **418,50**, `Avg Duration (min)` = **11,63**.
+- **Структура звіту (3 сторінки):**
+  - **`Overview`:** 4 картки KPI, стовпчаста діаграма `Total Operations` за `operation_type` (`PUTAWAY = 18`, `RETRIEVAL = 18`), кільцева діаграма `Operations Share %`, зрізи (`operation_type`, `location_key`).
+  - **`Operators`:** лінійчата діаграма завантаження 6 операторів (по 6 операцій) та деталізована таблиця за змінами (`DAY` / `NIGHT`) і типами операцій.
+  - **`Details`:** деталізація (`Drillthrough`) за типом операції (`operation_type`) з розбивкою за оператором, зміною та обладнанням (`equipment_id`).
+
+### Семантична модель (`Lab7_HOPI_Model`)
+![Lab7 HOPI Semantic Model](./Лаб_07/model.png)
+
+### Сторінки звіту Power BI (`Report_Power-BI`)
+| `Overview` (`overview.png`) | `Operators` (`operators.png`) |
+| :---: | :---: |
+| <img src="./Лаб_07/overview.png" alt="Power BI Overview" width="100%"> | <img src="./Лаб_07/operators.png" alt="Power BI Operators" width="100%"> |
+
+#### Деталізація (`details.png`)
+![Power BI Details](./Лаб_07/details.png)
+
+</details>
+
+---
 ---
 ## 🎓 Курси (Сертифікати Microsoft & Camunda)
 
@@ -154,3 +181,6 @@
 | <img src="./Certificates/real-time%20analytics.png" alt="Explore fundamentals of real-time analytics" width="100%"><br><b>Explore fundamentals of real-time analytics</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/GEN2.png" alt="Ingest Data with Dataflows Gen2 in Microsoft Fabric" width="100%"><br><b>Ingest Data with Dataflows Gen2 in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
 | <img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> | <img src="./Certificates/certificat_camunda-bpmn.png" alt="Camunda BPMN Certificate" width="100%"><br><b>Camunda BPMN Certificate</b> |
 </details>
+```[cite: 18, 19, 20, 21, 22]
+
+Просто скопіюй і встав у `README.md` у корені репозиторію — усі посилання та назви файлів (`model.png`, `overview.png`, `operators.png`, `details.png`, `Звіт з лабораторної роботи 7.pdf`) точно відповідають вмісту папки `Лаб_07` на твоєму скріні[cite: 18].
