@@ -91,10 +91,11 @@
 </details>
 
 ---
-## 🎓 Курси (Сертифікати Microsoft)
+---
+## 🎓 Курси (Сертифікати Microsoft & Camunda)
 
 <details open>
-<summary><b>Розгорнути сертифікати проходження курсів (Microsoft Fabric, Power BI, Azure)</b></summary>
+<summary><b>Розгорнути сертифікати проходження курсів (Microsoft Fabric, Power BI, Azure, Camunda)</b></summary>
 
 | | |
 | :---: | :---: |
@@ -105,6 +106,6 @@
 | <img src="./Certificates/explore-data-in-mf.png" alt="Explore data for data science with notebooks in Microsoft Fabric" width="100%"><br><b>Explore data for data science with notebooks in Microsoft Fabric</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/data-science-with-mf.png" alt="Get started with data science in Microsoft Fabric" width="100%"><br><b>Get started with data science in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
 | <img src="./Certificates/azure_storage.png" alt="Azure storage" width="100%"><br><b>Azure storage</b> | <img src="./Certificates/core_data_concepts.png" alt="Core data concepts" width="100%"><br><b>Core data concepts</b> |
 | <img src="./Certificates/data_visualization.png" alt="Data visualization" width="100%"><br><b>Data visualization</b> | <img src="./Certificates/fundamental_data_concepts.png" alt="Fundamental data concepts" width="100%"><br><b>Fundamental data concepts</b> |
-| <img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> | |
+| <img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> | <img src="./Certificates/certificat_camunda-bpmn.png" alt="Camunda BPMN Certificate" width="100%"><br><b>Camunda BPMN Certificate</b> |
 
 </details>
