@@ -12,6 +12,7 @@
 | 3 | Багатовимірне моделювання (OLTP ERD & Star Schema) | [`lab_3`](./lab_3) | [`sql/`](./lab_3/sql) • [OLTP ERD](./lab_3/OLTP%20ERD.png) • [Star Schema](./lab_3/Star%20Schema.png) | [Відкрити папку](./lab_3) |
 | 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | [ETL Pipeline](./Лаб_05/pl_warehouse_etl.png) • [SQL](./Лаб_05/sql_8-1.png) • [VS Code](./Лаб_05/vs_code.png) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
+| 6 | Комплексне оцінювання точності, достовірності та якості аналітичних моделей (ML) | [`Лаб_06`](./Лаб_06) | [Діагностика Ridge (PNG)](./Лаб_06/ridge_regression.png) | [Відкрити папку](./Лаб_06) |
 | — | Сертифікати проходження курсів Microsoft | [`Certificates`](./Certificates) | [15 сертифікатів (Microsoft Fabric, Power BI, Azure)](./Certificates) | — |
 ---
 ---
@@ -97,6 +98,40 @@
 | <img src="./Лаб_05/pl_warehouse_etl.png" alt="pl_warehouse_etl" width="100%"><br><b>`pl_warehouse_etl.png`</b> | <img src="./Лаб_05/vs_code.png" alt="vs_code" width="100%"><br><b>`vs_code.png`</b> |
 | <img src="./Лаб_05/sql_8-1.png" alt="sql_8-1" width="100%"><br><b>`sql_8-1.png`</b> | <img src="./Лаб_05/sql_8-2.png" alt="sql_8-2" width="100%"><br><b>`sql_8-2.png`</b> |
 | <img src="./Лаб_05/duration_minutes.png" alt="duration_minutes" width="100%"><br><b>`duration_minutes.png`</b> | <img src="./Лаб_05/rejected_rows.png" alt="rejected_rows" width="100%"><br><b>`rejected_rows.png`</b> |
+
+</details>
+
+---
+## 🤖 Результати Лабораторної роботи №6 (`Лаб_06`)
+<details open>
+<summary><b>Розгорнути оцінювання ML-моделей, метрики та результати тесту робастності</b></summary>
+
+- **Середовище:** Microsoft Fabric (окрема робоча область `Lab6_ML`, Lakehouse `lh_lab6_ml` із ярликом OneLake на очищені дані `baseline/fact_warehouse_operations.csv`).
+- **Задача:** Регресія — прогнозування тривалості складської операції (`duration_minutes`).
+- **Дані:** `36` валідних рядків, `10` колонок (`0` пропусків, `0` дублікатів), діапазон `duration_minutes`: `7.00–16.50` хв (середнє `11.62` хв, std `3.00` хв).
+- **Валідація:** `TimeSeriesSplit` (`3` спліти) та `RepeatedKFold` (`5×5`); логування експерименту виконано в MLflow.
+
+### Порівняння моделей (метрики та стабільність)
+
+| Модель | TimeSeries MAE (mean ± std), хв | TimeSeries RMSE, хв | Train MAE (TS), хв | RepeatedKFold MAE (mean ± std), хв | RepeatedKFold R² |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline (Mean)** | 2.777 ± 0.046 | 3.047 | 2.714 | 2.842 ± 0.427 | −0.285 |
+| **Ridge Regression** | 1.109 ± 0.318 | 1.264 | 0.456 | **0.891 ± 0.234** | **0.815** |
+| **Random Forest (d=3)** | **0.961 ± 0.121** | **1.176** | 0.424 | 0.946 ± 0.194 | 0.798 |
+
+### Діагностика та тест робастності (`Ridge Regression`)
+- **Якість за підгрупами (`operation_type_key`):**
+  - Тип `1` (n=2): mean MAE = **0.660 хв** (max `0.807` хв)
+  - Тип `2` (n=1): mean MAE = **0.458 хв** (max `0.458` хв)
+  - Тип `3` (n=2): mean MAE = **1.470 хв** (max `1.757` хв)
+  - Тип `4` (n=4): mean MAE = **1.280 хв** (max `1.715` хв)
+- **Тест робастності** (гаусівський шум σ = `1.0` на `date_key` + невідомий `operator_key = 99`):
+  - MAE (чисті дані): **1.093 хв**
+  - MAE (шум + нова категорія): **0.985 хв** *(пайплайн із `OneHotEncoder(handle_unknown="ignore")` працює стабільно без збоїв і деградації)*
+- **Фінальний вибір:** **`Ridge Regression`** — найкраща середня якість на `RepeatedKFold` (MAE = `0.891` хв, R² = `0.815`), висока інтерпретованість і стійкість до нових категорій.
+
+### Діагностика моделі (`ridge_regression.png`)
+![Ridge Regression Diagnostics](./Лаб_06/ridge_regression.png)
 
 </details>
 
