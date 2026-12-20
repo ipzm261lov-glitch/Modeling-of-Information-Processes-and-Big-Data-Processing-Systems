@@ -10,8 +10,10 @@
 | 1 | Моделювання BPMN 2.0 у Camunda Modeler | [`lab_1`](./lab_1) | [Сертифікат Camunda](./lab_1/certificate-iw28298yuhdj-1791497559.pdf) • [BPMN (PNG)](./lab_1/hopi_warehouse_etl_process.png) | [PDF](./lab_1/Звіт%20Лабораторна%201%20—%20Моделювання%20BPMN%202.0%20у%20Camunda%20Modeler.pdf) |
 | 2 | HOPI Warehouse Operations & Fabric DWH ETL (Camunda 8) | [`lab_2`](./lab_2) | [`files/`](./lab_2/files) • [BPMN](./lab_2/hopi_warehouse_etl_process.bpmn) | [Відкрити папку](./lab_2) |
 | 3 | Багатовимірне моделювання (OLTP ERD & Star Schema) | [`lab_3`](./lab_3) | [`sql/`](./lab_3/sql) • [OLTP ERD](./lab_3/OLTP%20ERD.png) • [Star Schema](./lab_3/Star%20Schema.png) | [Відкрити папку](./lab_3) |
-| 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [Відкрити папку](./Лаб_04) |
-| 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | — | [Відкрити папку](./Лаб_05) |
+| 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
+| 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | [ETL Pipeline](./Лаб_05/pl_warehouse_etl.png) • [SQL](./Лаб_05/sql_8-1.png) • [VS Code](./Лаб_05/vs_code.png) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
+| — | Сертифікати проходження курсів Microsoft | [`Certificates`](./Certificates) | [15 сертифікатів (Microsoft Fabric, Power BI, Azure)](./Certificates) | — |
+```[cite: 12, 13, 14]
 
 ---
 
