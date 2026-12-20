@@ -144,6 +144,7 @@
 
 | | |
 | :---: | :---: |
+| <img src="./Certificates/certificat_camunda-bpmn.png" alt="Camunda BPMN Certificate" width="100%"><br><b>Camunda BPMN Certificate</b> |<img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> |
 | <img src="./Certificates/load-data.png" alt="Load data into a Microsoft Fabric data warehouse" width="100%"><br><b>Load data into a Microsoft Fabric data warehouse</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/lakehouses.png" alt="Get started with lakehouses in Microsoft Fabric" width="100%"><br><b>Get started with lakehouses in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
 | <img src="./Certificates/data-warehouses.png" alt="Get started with data warehouses in Microsoft Fabric" width="100%"><br><b>Get started with data warehouses in Microsoft Fabric</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/azure-introduction.png" alt="Introduction to data engineering on Azure" width="100%"><br><b>Introduction to data engineering on Azure</b><br><sub>December 20, 2026</sub> |
 | <img src="./Certificates/end-to-end_analytics.png" alt="Introduction to end-to-end analytics using Microsoft Fabric" width="100%"><br><b>Introduction to end-to-end analytics using Microsoft Fabric</b><br><sub>December 19, 2026</sub> | <img src="./Certificates/real-time-intelligence.png" alt="Get started with Real-Time Intelligence in Microsoft Fabric" width="100%"><br><b>Get started with Real-Time Intelligence in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
@@ -152,5 +153,5 @@
 | <img src="./Certificates/azure_storage.png" alt="Azure storage" width="100%"><br><b>Azure storage</b> | <img src="./Certificates/core_data_concepts.png" alt="Core data concepts" width="100%"><br><b>Core data concepts</b> |
 | <img src="./Certificates/data_visualization.png" alt="Data visualization" width="100%"><br><b>Data visualization</b> | <img src="./Certificates/fundamental_data_concepts.png" alt="Fundamental data concepts" width="100%"><br><b>Fundamental data concepts</b> |
 | <img src="./Certificates/real-time%20analytics.png" alt="Explore fundamentals of real-time analytics" width="100%"><br><b>Explore fundamentals of real-time analytics</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/GEN2.png" alt="Ingest Data with Dataflows Gen2 in Microsoft Fabric" width="100%"><br><b>Ingest Data with Dataflows Gen2 in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
-| <img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> | <img src="./Certificates/certificat_camunda-bpmn.png" alt="Camunda BPMN Certificate" width="100%"><br><b>Camunda BPMN Certificate</b> |
+
 </details>
