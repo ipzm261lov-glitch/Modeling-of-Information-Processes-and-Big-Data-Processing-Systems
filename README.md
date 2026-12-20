@@ -21,6 +21,27 @@
 ![HOPI Warehouse ETL Process](./lab_1/hopi_warehouse_etl_process.png)
 
 ---
+
+---
+## ⚙️ Результати Лабораторної роботи №2 (`lab_2`)
+
+<details open>
+<summary><b>Розгорнути результати виконання в Camunda 8 (Tasklist)</b></summary>
+
+- **Модель BPMN:** [`hopi_warehouse_etl_process.bpmn`](./lab_2/hopi_warehouse_etl_process.bpmn)
+- **Додаткові файли:** [`files/`](./lab_2/files)
+- **Звіт:** [Відкрити папку `lab_2`](./lab_2)
+
+### BPMN-схема процесу (`hopi_warehouse_etl_process.png`)
+![HOPI Warehouse ETL Process Lab 2](./lab_2/hopi_warehouse_etl_process.png)
+
+### Інтерфейс Camunda 8 Tasklist
+| Процеси (`tasklist-processes.png`) | Завдання (`tasklist-tasks.png`) |
+| :---: | :---: |
+| <img src="./lab_2/tasklist-processes.png" alt="Camunda 8 Tasklist Processes" width="100%"> | <img src="./lab_2/tasklist-tasks.png" alt="Camunda 8 Tasklist Tasks" width="100%"> |
+
+</details>
+
 ## 🗄 Архітектура даних та предметна область (`lab_3`)
 
 <details open>
