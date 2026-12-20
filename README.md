@@ -27,7 +27,6 @@
 ![HOPI Warehouse ETL Process](./lab_1/hopi_warehouse_etl_process.png)
 
 </details>
-```[cite: 17, 18]
 
 ## ⚙️ Результати Лабораторної роботи №2 (`lab_2`)
 
@@ -55,7 +54,7 @@
 | `SYSTEMAK` (VNA / AUTOMATED) | `RETRAK` (Річтрак / MANUAL) |
 | :---: | :---: |
 | <img src="./lab_3/systemak.png" alt="SYSTEMAK" width="100%"> | <img src="./lab_3/retrak.png" alt="RETRAK" width="100%"> |
-| Середній час операції: **8.71 хв** ( умовно :) ) | Середній час операції: **14.36 хв** ( умовно ) |
+| Середній час операції: **8.71 хв** ( умовно ) | Середній час операції: **14.36 хв** ( умовно ) |
 
 *Саме операції цієї техніки (`PUTAWAY` та `RETRIEVAL` у проходах `12–17`) моделюються у процесі BPMN та фіксуються в таблицях `warehouse_task` / `fact_warehouse_operations`.*
 
