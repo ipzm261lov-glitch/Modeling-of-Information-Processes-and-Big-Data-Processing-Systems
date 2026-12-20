@@ -13,7 +13,6 @@
 | 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | [ETL Pipeline](./Лаб_05/pl_warehouse_etl.png) • [SQL](./Лаб_05/sql_8-1.png) • [VS Code](./Лаб_05/vs_code.png) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | — | Сертифікати проходження курсів Microsoft | [`Certificates`](./Certificates) | [15 сертифікатів (Microsoft Fabric, Power BI, Azure)](./Certificates) | — |
-```[cite: 12, 13, 14]
 
 ---
 
@@ -61,6 +60,7 @@
 
 </details>
 
+---
 ## 📈 Результати Лабораторної роботи №5 (`Лаб_05`)
 <details open>
 <summary><b>Розгорнути аналітику та результати ЛР №5</b></summary>
@@ -76,8 +76,7 @@
 | <img src="./Лаб_05/duration_minutes.png" alt="duration_minutes" width="100%"><br><b>`duration_minutes.png`</b> | <img src="./Лаб_05/rejected_rows.png" alt="rejected_rows" width="100%"><br><b>`rejected_rows.png`</b> |
 
 </details>
----
----
+
 ---
 ## 🎓 Курси (Сертифікати Microsoft)
 
