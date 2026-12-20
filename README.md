@@ -76,6 +76,7 @@
 </details>
 ---
 ---
+---
 ## 🎓 Курси (Сертифікати Microsoft)
 
 <details open>
@@ -83,11 +84,13 @@
 
 | | |
 | :---: | :---: |
-| <img src="./Courses/load-data.png" alt="Load data into a Microsoft Fabric data warehouse" width="100%"><br><b>Load data into a Microsoft Fabric data warehouse</b><br><sub>December 20, 2026</sub> | <img src="./Courses/lakehouses.png" alt="Get started with lakehouses in Microsoft Fabric" width="100%"><br><b>Get started with lakehouses in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
-| <img src="./Courses/data-warehouses.png" alt="Get started with data warehouses in Microsoft Fabric" width="100%"><br><b>Get started with data warehouses in Microsoft Fabric</b><br><sub>December 20, 2026</sub> | <img src="./Courses/azure-introduction.png" alt="Introduction to data engineering on Azure" width="100%"><br><b>Introduction to data engineering on Azure</b><br><sub>December 20, 2026</sub> |
-| <img src="./Courses/end-to-end_analytics.png" alt="Introduction to end-to-end analytics using Microsoft Fabric" width="100%"><br><b>Introduction to end-to-end analytics using Microsoft Fabric</b><br><sub>December 19, 2026</sub> | <img src="./Courses/real-time-intelligence.png" alt="Get started with Real-Time Intelligence in Microsoft Fabric" width="100%"><br><b>Get started with Real-Time Intelligence in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
-| <img src="./Courses/get-data-in-power-bi.png" alt="Get data in Power BI" width="100%"><br><b>Get data in Power BI</b><br><sub>December 20, 2026</sub> | <img src="./Courses/Building_with_Power_BI.png" alt="Get started building with Power BI" width="100%"><br><b>Get started building with Power BI</b><br><sub>December 20, 2026</sub> |
-| <img src="./Courses/explore-data-in-mf.png" alt="Explore data for data science with notebooks in Microsoft Fabric" width="100%"><br><b>Explore data for data science with notebooks in Microsoft Fabric</b><br><sub>December 20, 2026</sub> | <img src="./Courses/data-science-with-mf.png" alt="Get started with data science in Microsoft Fabric" width="100%"><br><b>Get started with data science in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
+| <img src="./Certificates/load-data.png" alt="Load data into a Microsoft Fabric data warehouse" width="100%"><br><b>Load data into a Microsoft Fabric data warehouse</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/lakehouses.png" alt="Get started with lakehouses in Microsoft Fabric" width="100%"><br><b>Get started with lakehouses in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
+| <img src="./Certificates/data-warehouses.png" alt="Get started with data warehouses in Microsoft Fabric" width="100%"><br><b>Get started with data warehouses in Microsoft Fabric</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/azure-introduction.png" alt="Introduction to data engineering on Azure" width="100%"><br><b>Introduction to data engineering on Azure</b><br><sub>December 20, 2026</sub> |
+| <img src="./Certificates/end-to-end_analytics.png" alt="Introduction to end-to-end analytics using Microsoft Fabric" width="100%"><br><b>Introduction to end-to-end analytics using Microsoft Fabric</b><br><sub>December 19, 2026</sub> | <img src="./Certificates/real-time-intelligence.png" alt="Get started with Real-Time Intelligence in Microsoft Fabric" width="100%"><br><b>Get started with Real-Time Intelligence in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
+| <img src="./Certificates/get-data-in-power-bi.png" alt="Get data in Power BI" width="100%"><br><b>Get data in Power BI</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/Building_with_Power_BI.png" alt="Get started building with Power BI" width="100%"><br><b>Get started building with Power BI</b><br><sub>December 20, 2026</sub> |
+| <img src="./Certificates/explore-data-in-mf.png" alt="Explore data for data science with notebooks in Microsoft Fabric" width="100%"><br><b>Explore data for data science with notebooks in Microsoft Fabric</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/data-science-with-mf.png" alt="Get started with data science in Microsoft Fabric" width="100%"><br><b>Get started with data science in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
+| <img src="./Certificates/azure_storage.png" alt="Azure storage" width="100%"><br><b>Azure storage</b> | <img src="./Certificates/core_data_concepts.png" alt="Core data concepts" width="100%"><br><b>Core data concepts</b> |
+| <img src="./Certificates/data_visualization.png" alt="Data visualization" width="100%"><br><b>Data visualization</b> | <img src="./Certificates/fundamental_data_concepts.png" alt="Fundamental data concepts" width="100%"><br><b>Fundamental data concepts</b> |
+| <img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> | |
 
 </details>
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
