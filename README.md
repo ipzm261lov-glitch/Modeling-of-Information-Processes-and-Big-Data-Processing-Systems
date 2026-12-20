@@ -15,14 +15,6 @@
 | — | Сертифікати проходження курсів Microsoft | [`Certificates`](./Certificates) | [15 сертифікатів (Microsoft Fabric, Power BI, Azure)](./Certificates) | — |
 
 ---
-
-## 🔄 BPMN-схема процесу (`HOPI_warehouse_etl_process`)
-
-![HOPI Warehouse ETL Process](./lab_1/hopi_warehouse_etl_process.png)
-
----
-
----
 ## ⚙️ Результати Лабораторної роботи №2 (`lab_2`)
 
 <details open>
