@@ -117,5 +117,6 @@
 | <img src="./Certificates/azure_storage.png" alt="Azure storage" width="100%"><br><b>Azure storage</b> | <img src="./Certificates/core_data_concepts.png" alt="Core data concepts" width="100%"><br><b>Core data concepts</b> |
 | <img src="./Certificates/data_visualization.png" alt="Data visualization" width="100%"><br><b>Data visualization</b> | <img src="./Certificates/fundamental_data_concepts.png" alt="Fundamental data concepts" width="100%"><br><b>Fundamental data concepts</b> |
 | <img src="./Certificates/fundamentals_of_large-scale_analytics.png" alt="Fundamentals of large-scale analytics" width="100%"><br><b>Fundamentals of large-scale analytics</b> | <img src="./Certificates/certificat_camunda-bpmn.png" alt="Camunda BPMN Certificate" width="100%"><br><b>Camunda BPMN Certificate</b> |
+| <img src="./Certificates/real-time%20analytics.png" alt="Explore fundamentals of real-time analytics" width="100%"><br><b>Explore fundamentals of real-time analytics</b><br><sub>December 20, 2026</sub> | <img src="./Certificates/GEN2.png" alt="Ingest Data with Dataflows Gen2 in Microsoft Fabric" width="100%"><br><b>Ingest Data with Dataflows Gen2 in Microsoft Fabric</b><br><sub>December 20, 2026</sub> |
 
 </details>
