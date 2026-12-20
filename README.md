@@ -13,8 +13,22 @@
 | 4 | Сховище даних / DWH (Star Schema) | [`Лаб_04`](./Лаб_04) | [`lab4_csv/`](./Лаб_04/lab4_csv) • [BPMN](./Лаб_04/hopi_warehouse_etl_process.bpmn) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | 5 | Аналітика / ETL та візуалізація | [`Лаб_05`](./Лаб_05) | [ETL Pipeline](./Лаб_05/pl_warehouse_etl.png) • [SQL](./Лаб_05/sql_8-1.png) • [VS Code](./Лаб_05/vs_code.png) | [PDF (ЛР 4–5)](./Лаб_05/Звіт%20Лабораторна%204–5%20—%20Microsoft%20Fabric%20Data%20Engineering.pdf) |
 | — | Сертифікати проходження курсів Microsoft | [`Certificates`](./Certificates) | [15 сертифікатів (Microsoft Fabric, Power BI, Azure)](./Certificates) | — |
-
 ---
+---
+## 🔄 Результати Лабораторної роботи №1 (`lab_1`)
+
+<details open>
+<summary><b>Розгорнути BPMN-схему процесу та матеріали ЛР №1</b></summary>
+
+- **Сертифікат Camunda:** [`certificate-iw28298yuhdj-1791497559.pdf`](./lab_1/certificate-iw28298yuhdj-1791497559.pdf)
+- **Звіт (PDF):** [Звіт Лабораторна 1 — Моделювання BPMN 2.0 у Camunda Modeler](./lab_1/Звіт%20Лабораторна%201%20—%20Моделювання%20BPMN%202.0%20у%20Camunda%20Modeler.pdf)
+
+### BPMN-схема процесу (`HOPI_warehouse_etl_process`)
+![HOPI Warehouse ETL Process](./lab_1/hopi_warehouse_etl_process.png)
+
+</details>
+```[cite: 17, 18]
+
 ## ⚙️ Результати Лабораторної роботи №2 (`lab_2`)
 
 <details open>
