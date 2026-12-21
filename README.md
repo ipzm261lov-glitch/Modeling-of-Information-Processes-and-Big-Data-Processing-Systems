@@ -163,10 +163,6 @@
 
 </details>
 
-#### Деталізація (`details.png`)
-<img src="./Лаб._07/details.png" alt="Power BI Details" width="100%">
-
-</details>
 
 ---
 ## 🎓 Курси (Сертифікати Microsoft & Camunda)
