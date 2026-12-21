@@ -164,7 +164,7 @@
 </details>
 
 #### Деталізація (`details.png`)
-![Power BI Details](./Лаб_07/details.png)
+<img src="./Лаб._07/details.png" alt="Power BI Details" width="100%">
 
 </details>
 
