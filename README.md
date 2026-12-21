@@ -138,12 +138,13 @@
 
 ---
 ---
-## 📉 Результати Лабораторної роботи №7 (`Лаб._07`)
+---
+## 📉 Результати Лабораторної роботи №7 (`Лаб_07`)
 <details open>
 <summary><b>Розгорнути інтеграцію Power BI, семантичну модель та 3-сторінковий звіт</b></summary>
 
 - **Середовище:** Microsoft Fabric (`lh_lab7_pbi` Lakehouse → семантична модель `Lab7_HOPI_Model` → інтерактивний звіт `Report_Power-BI`).
-- **Звіт (PDF):** [Звіт з лабораторної роботи 7.pdf](./Лаб._07/Звіт%20з%20лабораторної%20роботи%207.pdf)
+- **Звіт (PDF):** [Звіт з лабораторної роботи 7.pdf](./Лаб_07/Звіт%20з%20лабораторної%20роботи%207.pdf)
 - **Основні KPI (без фільтрів):** `Total Operations` = **36**, `Total Pallets` = **36**, `Total Duration (min)` = **418,50**, `Avg Duration (min)` = **11,63**.
 - **Структура звіту (3 сторінки):**
   - **`Overview`:** 4 картки KPI, стовпчаста діаграма `Total Operations` за `operation_type` (`PUTAWAY = 18`, `RETRIEVAL = 18`), кільцева діаграма `Operations Share %`, зрізи (`operation_type`, `location_key`).
@@ -151,18 +152,17 @@
   - **`Details`:** деталізація (`Drillthrough`) за типом операції (`operation_type`) з розбивкою за оператором, зміною та обладнанням (`equipment_id`).
 
 ### Семантична модель (`Lab7_HOPI_Model`)
-![Lab7 HOPI Semantic Model](./Лаб._07/model.png)
+![Lab7 HOPI Semantic Model](./Лаб_07/model.png)
 
 ### Сторінки звіту Power BI (`Report_Power-BI`)
 | `Overview` (`overview.png`) | `Operators` (`operators.png`) |
 | :---: | :---: |
-| <img src="./Лаб._07/overview.png" alt="Power BI Overview" width="100%"> | <img src="./Лаб._07/operators.png" alt="Power BI Operators" width="100%"> |
+| <img src="./Лаб_07/overview.png" alt="Power BI Overview" width="100%"> | <img src="./Лаб_07/operators.png" alt="Power BI Operators" width="100%"> |
 
 #### Деталізація (`details.png`)
-![Power BI Details](./Лаб._07/details.png)
+<img src="./Лаб_07/details.png" alt="Power BI Details" width="100%">
 
 </details>
-
 
 ---
 ## 🎓 Курси (Сертифікати Microsoft & Camunda)
